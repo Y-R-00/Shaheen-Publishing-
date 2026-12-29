@@ -1,0 +1,114 @@
+{
+  "name": "Destination",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Channel or group title"
+    },
+    "username": {
+      "type": "string"
+    },
+    "chat_id": {
+      "type": "string",
+      "description": "@username or numeric chat id (-100\u2026)"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "channel",
+        "group",
+        "supergroup"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink"
+      ],
+      "default": "channel"
+    },
+    "bot_id": {
+      "type": "string",
+      "description": "TelegramBot record id"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "error",
+        "inactive"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "active"
+    },
+    "members_count": {
+      "type": "number"
+    },
+    "can_post": {
+      "type": "boolean",
+      "default": false
+    },
+    "folder": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string"
+    },
+    "last_checked": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "error_message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "chat_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
